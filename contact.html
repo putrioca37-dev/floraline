@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak - Buket</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container"><a class="logo" href="index.html">Buket</a></div></header>
+  <main class="container" style="padding:24px 0">
+    <h1>Kontak</h1>
+    <form id="contactForm">
+      <label>Nama<br><input type="text" id="name" required></label><br><br>
+      <label>Email<br><input type="email" id="email" required></label><br><br>
+      <label>Pesan<br><textarea id="message" rows="6" required></textarea></label><br><br>
+      <button type="submit" class="btn">Kirim</button>
+    </form>
+    <div id="status" style="margin-top:12px"></div>
+  </main>
+  <footer class="site-footer"><div class="container"><p>&copy; Buket</p></div></footer>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Demo: kirim via mailto (client-side) atau simpan untuk integrasi backend nanti
+      const name=document.getElementById('name').value;
+      const email=document.getElementById('email').value;
+      const message=document.getElementById('message').value;
+      const mailto = `mailto:your@email.com?subject=${encodeURIComponent('Pesan dari '+name)}&body=${encodeURIComponent(message+'\n\nEmail: '+email)}`;
+      window.location.href = mailto;
+      document.getElementById('status').textContent='Jika browser tidak membuka email, silakan salin pesan dan kirim manual.';
+    });
+  </script>
+</body>
+</html>

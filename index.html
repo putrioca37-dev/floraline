@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floraline Craft BY Oca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="#">Floraline Craft</a>
+      <nav class="nav">
+        <a href="#products">Produk</a>
+        <a href="#testimonials">Testimoni</a>
+        <a href="contact.html">Kontak</a>
+        <button id="cartBtn" class="cart-btn">Cart (<span id="cartCount">0</span>)</button>
+        <div id="miniCart" class="mini-cart" aria-hidden="true">
+          <div class="mini-cart-inner">
+            <strong>Keranjang</strong>
+            <div id="miniCartItems" style="margin-top:8px">(Kosong)</div>
+            <div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end">
+              <a href="#cartSection" class="btn small">Lihat Keranjang</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-image" aria-hidden="false">
+          <img src="images/smk.jpg" alt="Buket hero" class="hero-fullimg">
+        </div>
+        <div class="hero-text">
+         <h1>Hadiah & Dekorasi Cantik untuk Membuat Hari Lebih Indah</h1>
+         <p>Pilihan bunga unik, hampers akrilik, kerajinan rotan, dan cookies lezat. Pesan sekarang untuk momen yang lebih spesial.</p>
+
+          <a href="#products" class="btn">Lihat Produk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Visi Misi -->
+    <section id="about" class="about container">
+      <div class="about-grid">
+        <div class="about-media">
+          <img src="images/ab.png" alt="About Floraline" style="width:100%;border-radius:12px;object-fit:cover;">
+        </div>
+        <div class="about-text">
+          <h2>Tentang Kami</h2>
+          <p>Floraline Craft BY Oca adalah pengrajin & penjual buket dan kerajinan bunga yang mengutamakan kualitas, rapi dalam kemasan, dan pelayanan ramah. Kami menyediakan pilihan buket untuk ulang tahun, anniversary, ucapan, dan dekorasi acara.</p>
+
+          <h3>Visi</h3>
+          <p>Menjadi pelopor kreasi bunga dan kerajinan berkualitas yang menghadirkan kebahagiaan melalui setiap paket.</p>
+
+          <h3>Misi</h3>
+          <ul>
+            <li>Menyediakan produk berkualitas dan segar/rapi.</li>
+            <li>Mengutamakan pengiriman tepat waktu dan kemasan aman.</li>
+            <li>Membangun hubungan jangka panjang dengan pelanggan melalui pelayanan yang baik.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products container">
+      <h2>Produk Populer</h2>
+      <div class="product-grid" id="productGrid">
+        <!-- produk di-render oleh JS -->
+      </div>
+    </section>
+
+    <!-- Keranjang (section tambahan) -->
+    <section id="cartSection" class="cart-section container">
+      <h2>Keranjang Anda</h2>
+      <div id="cartSectionContent">
+        <p id="cartEmptyMsg">Keranjang kosong. Tambahkan produk untuk melihat di sini.</p>
+        <div id="cartTable" style="display:none">
+          <table class="cart-table">
+            <thead>
+              <tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody id="cartTableBody"></tbody>
+          </table>
+          <div class="cart-summary">
+            <div><strong>Total:</strong> Rp <span id="cartSectionTotal">0</span></div>
+            <div>
+              <button id="cartCheckoutBtn" class="btn">Checkout</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="checkoutFormWrap" style="display:none;margin-top:16px">
+          <h3>Checkout</h3>
+          <form id="checkoutForm">
+            <input type="text" id="orderName" placeholder="Nama penerima" required>
+            <input type="tel" id="orderPhone" placeholder="No. HP / WA" required>
+            <textarea id="orderAddress" rows="3" placeholder="Alamat pengiriman" required></textarea>
+            <label>Metode Pembayaran</label>
+            <select id="orderPayment" required>
+              <option value="COD">COD (Cash on Delivery)</option>
+              <option value="Transfer">Transfer Bank</option>
+            </select>
+            <div style="margin-top:10px">
+              <button type="submit" class="btn">Place Order</button>
+              <button type="button" id="cancelCheckout" class="btn secondary">Batal</button>
+            </div>
+            <div id="orderStatus" class="muted" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials container">
+      <h2>Testimoni Pelanggan</h2>
+      <div id="testimonialsList" class="testi-list">
+        <!-- Testimoni akan dirender oleh JS (disimpan di localStorage) -->
+      </div>
+
+      <form id="testiForm" class="testi-form" aria-label="Tambah testimoni">
+        <h3>Tambah Testimoni</h3>
+        <input type="text" id="testiName" placeholder="Nama Anda" required>
+        <textarea id="testiMessage" placeholder="Tulis testimoni Anda di sini..." rows="4" required></textarea>
+        <div style="margin:8px 0"><small>Testimoni akan muncul setelah dikirim.</small></div>
+        <button type="submit" class="btn">Kirim Testimoni</button>
+        <div id="testiStatus" class="muted" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Contact + Maps -->
+    <section id="contact" class="contact container">
+      <h2>Kontak & Lokasi</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><strong>Alamat:</strong> Jl. KH. Amin Jasuta Jl. Kaloran Kidul No.15C, Lontarbaru, Kec. Serang, Kota Serang, Banten 42115</p>
+          <p><strong>Telepon / WA:</strong> +62 812-3456-7890</p>
+          <p><strong>Email:</strong> @floraline.gmail.com</p>
+          <p><strong>Jam Operasional:</strong> Senin - Sabtu, 08:00 - 20:00</p>
+          <p>
+            <a class="btn map-btn" href="https://www.google.com/maps?q=Jl.+KH.+Amin+Jasuta+Jl.+Kaloran+Kidul+No.15C,+Lontarbaru,+Kec.+Serang,+Kota+Serang,+Banten+42115" target="_blank" rel="noopener">Buka di Google Maps</a>
+          </p>
+        </div>
+        <div class="contact-map">
+          <!-- Placeholder map (ganti q param dengan koordinat alamat Anda) -->
+          <iframe src="https://www.google.com/maps?q=Jl.+KH.+Amin+Jasuta+Jl.+Kaloran+Kidul+No.15C,+Lontarbaru,+Kec.+Serang,+Kota+Serang,+Banten+42115&z=16&output=embed" width="100%" height="300" style="border:0;border-radius:10px" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Buket — Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Cart modal -->
+  <div id="cartModal" class="cart-modal" aria-hidden="true">
+    <div class="cart-content">
+      <button id="closeCart" class="close">×</button>
+      <h3>Keranjang</h3>
+      <div id="cartItems"></div>
+      <div class="cart-footer">
+        <strong>Total: Rp <span id="cartTotal">0</span></strong>
+        <button id="checkoutBtn" class="btn secondary">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order confirmation modal -->
+  <div id="orderModal" class="modal" aria-hidden="true" style="display:none">
+    <div class="modal-content">
+      <h3>Konfirmasi Pesanan</h3>
+      <div id="orderPreview"></div>
+      <div class="modal-actions">
+        <button id="confirmOrderBtn" class="btn">Konfirmasi & Bayar</button>
+        <button id="cancelOrderBtn" class="btn secondary">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" aria-live="polite" style="display:none"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
